@@ -48,12 +48,10 @@
   const GRID_MAX = 12;           // nombre max de vidéos affichées dans l'onglet "Vidéos"
 
   const RESOURCES = [
-    { title: 'Mixage Vocal', img: '/assets/guide-vocal.png', desc: 'La cheat sheet pour des voix propres et présentes.', tag: 'Guide', cta: 'Récupérer', url: 'https://www.bonzai.pro/sacha_musiccharts/lp/10276/vocal-cheat-sheet-offerte' },
-    { title: 'Mixage Drum Bus', img: '/assets/guide-drumbus.png', desc: 'Punch et cohésion sur ton bus batterie.', tag: 'Guide', cta: 'Récupérer', url: 'https://www.bonzai.pro/sacha_musiccharts/lp/10277/drum-bus-cheat-sheet-100-gratuite' },
-    { title: 'Mastering', img: '/assets/guide-mastering.png', desc: 'Les réglages clés pour un master qui sonne fort et clair.', tag: 'Guide', cta: 'Récupérer', url: 'https://www.bonzai.pro/sacha_musiccharts/lp/10278/mastering-cheat-sheet' },
-    { title: "Les termes essentiels de l'EQ", img: '/assets/guide-eq.png', desc: "Comprends enfin le vocabulaire de l'égalisation.", tag: 'Lexique', cta: 'Découvrir', url: 'https://www.bonzai.pro/sacha_musiccharts/lp/11011/les-termes-essentiels-pour-comprendre-leq' },
-    { title: 'Réglages rapides Compression', img: '/assets/guide-compression.png', desc: 'Un guide de réglages prêts à l’emploi.', tag: 'Guide', cta: 'Récupérer', url: 'https://www.bonzai.pro/sacha_musiccharts/lp/11275/guide-de-reglages-rapide-compression' },
-    { title: 'Identifie ton blocage de mix', img: '', desc: "Un quizz d'1 minute pour cibler ce qui te freine.", tag: 'Quizz', cta: 'Faire le quizz', url: 'https://sacha-music-charts-quiz.lovable.app/' },
+    { title: 'Mixage Vocal', img: '/assets/guide-vocal.png', desc: 'La cheat sheet pour des voix propres et présentes.', tag: 'Guide', cta: 'Récupérer', url: 'https://lgd-audio.sender.site' },
+    { title: 'Mixage Drum Bus', img: '/assets/guide-drumbus.png', desc: 'Punch et cohésion sur ton bus batterie.', tag: 'Guide', cta: 'Récupérer', url: 'https://lgd-audio-drumbus.sender.site' },
+    { title: 'Mastering', img: '/assets/guide-mastering.png', desc: 'Les réglages clés pour un master qui sonne fort et clair.', tag: 'Guide', cta: 'Récupérer', url: 'https://lgd-audio-master.sender.site' },
+    { title: 'Les 5 piliers du mixage', img: '/assets/guide-piliers.png', desc: 'Par où commencer ton mix, et le plugin de base pour chaque pilier.', tag: 'Guide', cta: 'Récupérer', url: 'https://lgd-audio-piliers.sender.site' },
   ];
 
   const FORMATIONS = [
