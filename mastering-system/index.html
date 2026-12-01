@@ -311,7 +311,7 @@
       <span style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#eeb927;border:1px solid rgba(238,185,39,0.35);border-radius:999px;padding:6px 14px;"><span style="width:7px;height:7px;border-radius:50%;background:#eeb927;"></span>Portes fermées</span>
       <p style="font-family:'Manrope',sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-0.01em;color:#f5f3ee;margin:18px 0 10px;">Les portes de Mastering System sont fermées pour le moment.</p>
       <p style="font-family:'Manrope',sans-serif;font-weight:300;font-size:16px;line-height:1.6;color:#b8b4aa;margin:0 0 26px;">Inscris-toi sur la liste d'attente pour être le premier averti dès qu'elles rouvrent.</p>
-      <a class="btn-primary" href="https://stats.sender.net/forms/e9rnR4/view" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:18px 40px;background:#eeb927;color:#000;border:none;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;">Rejoindre la liste d'attente →</a>
+      <a class="btn-primary" href="https://stats.sender.net/forms/e9rnR4/view" data-waitlist style="display:inline-flex;align-items:center;gap:10px;padding:18px 40px;background:#eeb927;color:#000;border:none;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;">Rejoindre la liste d'attente →</a>
     </div>
     <p style="font-family:'Manrope',sans-serif;font-weight:300;font-size:16px;line-height:1.7;color:#b8b4aa;margin:28px auto 0;max-width:560px;">Si tu veux que ta musique parle pour toi, progresser vite et sortir tes sons sans excuse, <strong style="color:#f5f3ee;font-weight:500;">Mastering System est fait pour toi.</strong></p>
 
@@ -357,7 +357,7 @@
       <p style="font-family:'Manrope',sans-serif;font-weight:300;font-size:16px;line-height:1.7;color:#b8b4aa;margin:0;">Un mastering pro coûte en moyenne entre 50 et 100€ selon le studio. Avec Mastering System, tu rentabilises le programme en 3 morceaux terminés maximum.</p>
     </div>
     <div style="text-align:center;margin-top:clamp(36px,5vw,52px);">
-      <a class="btn-primary" href="https://stats.sender.net/forms/e9rnR4/view" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:18px 40px;background:#eeb927;color:#000;border:none;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;">Rejoindre la liste d'attente →</a>
+      <a class="btn-primary" href="https://stats.sender.net/forms/e9rnR4/view" data-waitlist style="display:inline-flex;align-items:center;gap:10px;padding:18px 40px;background:#eeb927;color:#000;border:none;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;">Rejoindre la liste d'attente →</a>
     </div>
   </section>
 
@@ -427,6 +427,30 @@ document.querySelectorAll('audio').forEach(function(a){
     document.querySelectorAll('audio').forEach(function(o){ if(o !== a) o.pause(); });
   });
 });
+</script>
+<!-- LISTE D'ATTENTE : formulaire Sender affiché dans une fenêtre intégrée (ouverte par les liens data-waitlist) -->
+<div id="waitlist-overlay" role="dialog" aria-modal="true" aria-labelledby="waitlist-title" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:clamp(12px,4vw,40px);align-items:center;justify-content:center;">
+  <div style="position:relative;width:100%;max-width:520px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;background:#0a0a0a;border:1px solid rgba(238,185,39,0.3);border-radius:16px;box-shadow:0 40px 100px rgba(0,0,0,0.7);padding:clamp(22px,4vw,30px) clamp(14px,3vw,22px) 10px;text-align:center;">
+    <button type="button" id="waitlist-close" aria-label="Fermer" style="position:absolute;top:12px;right:12px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,0.9);border:1px solid rgba(255,255,255,0.16);border-radius:50%;color:#f5f3ee;font-size:20px;line-height:1;cursor:pointer;">&times;</button>
+    <p id="waitlist-title" style="font-family:'Manrope',sans-serif;font-weight:700;font-size:clamp(19px,3vw,23px);line-height:1.2;color:#f5f3ee;margin:6px 36px 8px;">Liste d'attente Mastering System</p>
+    <p style="font-family:'Manrope',sans-serif;font-weight:300;font-size:15px;line-height:1.55;color:#b8b4aa;margin:0 8px 4px;">Laisse ton prénom et ton email : tu seras le premier averti dès que les portes rouvrent.</p>
+    <iframe id="waitlist-frame" title="Formulaire liste d'attente Mastering System" data-src="https://stats.sender.net/forms/e9rnR4/view" style="display:block;width:100%;height:440px;border:0;background:transparent;"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay = document.getElementById('waitlist-overlay');
+  if (!overlay) return;
+  // Hors de .smc-main (qui garde un transform) pour que position:fixed vise bien l'écran.
+  document.body.appendChild(overlay);
+  var frame = document.getElementById('waitlist-frame');
+  function open(e){ if (e) e.preventDefault(); if (!frame.getAttribute('src')) frame.src = frame.dataset.src; overlay.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+  function close(){ overlay.style.display = 'none'; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-waitlist]').forEach(function(a){ a.addEventListener('click', open); });
+  document.getElementById('waitlist-close').addEventListener('click', close);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.style.display !== 'none') close(); });
+})();
 </script>
 </body>
 </html>
