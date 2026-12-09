@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qu'est-ce qui empêche vraiment tes sons de sonner pro ?</title>
+<meta name="description" content="Fais ce quiz (2 min) pour identifier ton blocage et reçois une vidéo gratuite pour régler le problème">
+<link rel="canonical" href="https://lgdaudio.xyz/quiz/">
+<meta name="author" content="Sacha Music Charts">
+<meta name="theme-color" content="#0e0e11">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lgdaudio.xyz/quiz/">
+<meta property="og:title" content="Qu'est-ce qui empêche vraiment tes sons de sonner pro ?">
+<meta property="og:description" content="Fais ce quiz (2 min) pour identifier ton blocage et reçois une vidéo gratuite pour régler le problème">
+<meta property="og:image" content="https://lgdaudio.xyz/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qu'est-ce qui empêche vraiment tes sons de sonner pro ?">
+<meta name="twitter:description" content="Fais ce quiz (2 min) pour identifier ton blocage et reçois une vidéo gratuite pour régler le problème">
+<meta name="twitter:image" content="https://lgdaudio.xyz/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ccircle cx='26' cy='50' r='6' fill='%23eeb927'/%3E%3Ctext x='40' y='46' font-family='Arial' font-size='15' font-weight='700' fill='%23f5f3ee'%3ESMC%3C/text%3E%3Ctext x='40' y='62' font-family='Arial' font-size='7' letter-spacing='1' fill='%23eeb927'%3EMUSIC CHARTS%3C/text%3E%3C/svg%3E">
+<script>
+/* Statistiques de visite (GoatCounter), comme sur le reste du site. ?skipgc exclut tes propres visites. */
+(function () {
+  try { if (location.search.indexOf('skipgc') > -1) localStorage.setItem('skipgc', 't'); } catch (e) {}
+  var s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('data-goatcounter', 'https://lgdaudio.goatcounter.com/count');
+  s.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+  /* Reprise à l'identique du quiz Lovable (thème, tailles, arrondis, lueurs, animations). */
+  :root {
+    --background: hsl(240 10% 6%);
+    --foreground: hsl(40 20% 92%);
+    --card: hsl(240 8% 10%);
+    --primary: hsl(38 90% 55%);
+    --primary-foreground: hsl(240 10% 6%);
+    --secondary: hsl(240 6% 16%);
+    --muted-foreground: hsl(240 5% 55%);
+    --border: hsl(240 6% 18%);
+    --glow: 38 90% 55%;
+  }
+  *, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--background); color: var(--foreground);
+    font-family: Space Grotesk, system-ui, sans-serif; font-size: 16px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, p { margin: 0; }
+  button { font: inherit; color: inherit; background: none; padding: 0; cursor: pointer; }
+  .page { display: flex; flex-direction: column; align-items: center; padding: 16px; }
+
+  .progress { width: 100%; max-width: 576px; margin-bottom: 32px; }
+  .progress[hidden] { display: none; }
+  .track { height: 4px; width: 100%; overflow: hidden; border-radius: 9999px; background: var(--secondary); }
+  .fill { height: 100%; width: 0; border-radius: 9999px; background: var(--primary); transition: width .5s ease-out; }
+
+  .step { width: 100%; max-width: 576px; transition: opacity .4s, transform .4s; }
+  .step.intro { padding-top: 32px; text-align: center; }
+  .step.enter { opacity: 0; transform: translateY(30px); }
+  .step.leave { opacity: 0; transform: translateY(-20px); }
+
+  .card { border: 1px solid var(--border); border-radius: 16px; background: var(--card); padding: 32px; }
+  .intro .card { box-shadow: 0 0 60px -15px hsl(var(--glow) / .15); }
+  .question .card { box-shadow: 0 0 60px -15px hsl(var(--glow) / .08); }
+
+  .icon { margin: 0 auto 24px; display: flex; height: 64px; width: 64px; align-items: center; justify-content: center; border-radius: 9999px; background: hsl(var(--glow) / .1); }
+  .icon span { font-size: 30px; line-height: 36px; }
+  h1 { margin-bottom: 12px; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.025em; color: var(--foreground); }
+  .lead { margin-bottom: 32px; color: var(--muted-foreground); }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; background: var(--primary);
+    padding: 16px 32px; font-size: 18px; line-height: 28px; font-weight: 600; color: var(--primary-foreground);
+    transition: filter .15s, box-shadow .15s;
+  }
+  .cta:hover { filter: brightness(1.1); box-shadow: 0 0 30px -5px hsl(var(--glow) / .4); }
+
+  h2 { margin-bottom: 24px; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--foreground); }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 16px; border: 1px solid var(--border); border-radius: 12px;
+    background: hsl(240 6% 16% / .5); padding: 16px; text-align: left; transition: border-color .15s, background-color .15s, box-shadow .15s;
+  }
+  .opt:hover, .opt:focus-visible { border-color: hsl(var(--glow) / .5); background: var(--secondary); box-shadow: 0 0 20px -5px hsl(var(--glow) / .15); outline: none; }
+  .badge {
+    display: flex; height: 32px; width: 32px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 12px;
+    background: hsl(var(--glow) / .1); font-size: 14px; line-height: 20px; font-weight: 700; color: var(--primary); transition: background-color .15s, color .15s;
+  }
+  .opt:hover .badge, .opt:focus-visible .badge { background: var(--primary); color: var(--primary-foreground); }
+  .opt-text { padding-top: 4px; color: var(--foreground); }
+
+  @media (min-width: 768px) {
+    h1 { font-size: 30px; line-height: 36px; }
+    h2 { font-size: 24px; line-height: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step, .fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="progress" id="progress" hidden><div class="track"><div class="fill" id="fill"></div></div></div>
+  <div id="stage"></div>
+</div>
+
+<script>
+(function () {
+  /* ---- Liens de redirection selon le résultat (pages Sender) ---- */
+  var RESULTS = {
+    1: 'https://lgd-audio-spectre-frequentiel.sender.site',   // EQ : quelles fréquences cibler
+    2: 'https://lgd-audio-choisir-eq.sender.site',            // EQ : quel type d'EQ
+    3: 'https://lgd-audio-reglages-compresseur.sender.site',  // Compression : comprendre le compresseur
+    4: 'https://lgd-audio-choisir-compresseur.sender.site',   // Compression : quel compresseur
+    5: 'https://lgd-audio-reglages-reverb.sender.site',       // Reverb : bons réglages
+    6: 'https://lgd-audio-choisir-reverb.sender.site'         // Reverb : quelle reverb
+  };
+
+  /* ---- Contenu du quiz (identique à la version Lovable) ---- */
+  var STEPS = {
+    q1: {
+      question: "Lorsque ton mix ne sonne pas comme tu l'imagines, quel est le problème qui revient le plus souvent ?",
+      options: [
+        ['A', "Le mix est brouillon, certaines pistes se marchent dessus", { next: 'q2a' }],
+        ['B', "Le mix manque d'énergie ou de punch", { next: 'q2b' }],
+        ['C', "Le mix sonne soit trop sec, soit trop noyé", { next: 'q2c' }]
+      ]
+    },
+    q2a: {
+      question: "Quand tu utilises un EQ, quelle est ta plus grande difficulté ?",
+      options: [
+        ['A', "Je ne sais pas quelles fréquences cibler dans le spectre", { result: 1 }],
+        ['B', "Je ne sais pas quel type d'EQ utiliser (paramétrique, analog, etc.)", { result: 2 }]
+      ]
+    },
+    q2b: {
+      question: "Quand tu utilises un compresseur, qu'est-ce qui te bloque le plus ?",
+      options: [
+        ['A', "Je ne comprends pas vraiment comment fonctionne un compresseur", { result: 3 }],
+        ['B', "Je ne sais pas quel compresseur utiliser", { result: 4 }]
+      ]
+    },
+    q2c: {
+      question: "Quand tu utilises une reverb, quelle difficulté rencontres-tu le plus ?",
+      options: [
+        ['A', "Je ne sais pas comment régler correctement la reverb", { result: 5 }],
+        ['B', "Je ne sais pas quelle reverb choisir", { result: 6 }]
+      ]
+    }
+  };
+
+  var stage = document.getElementById('stage');
+  var progress = document.getElementById('progress');
+  var fill = document.getElementById('fill');
+  var current = null;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function buildIntro() {
+    var step = el('div', 'step intro');
+    var card = el('div', 'card');
+    var icon = el('div', 'icon'); icon.appendChild(el('span', null, '🎛️'));
+    var btn = el('button', 'cta', 'Identifier mon blocage →'); btn.type = 'button';
+    btn.addEventListener('click', function () { setProgress(0, true); show('q1'); });
+    card.append(icon, el('h1', null, "Qu'est-ce qui empêche vraiment tes sons de sonner pro ?"),
+      el('p', 'lead', 'Fais ce quiz (2 min) pour identifier ton blocage et reçois une vidéo gratuite pour régler le problème'), btn);
+    step.appendChild(card);
+    return step;
+  }
+
+  function buildQuestion(key) {
+    var data = STEPS[key];
+    var step = el('div', 'step question');
+    var card = el('div', 'card');
+    var list = el('div', 'options');
+    data.options.forEach(function (o) {
+      var b = el('button', 'opt'); b.type = 'button';
+      b.append(el('span', 'badge', o[0]), el('span', 'opt-text', o[1]));
+      b.addEventListener('click', function () {
+        if (o[2].next) { setProgress(50, true); show(o[2].next); }
+        else { window.location.href = RESULTS[o[2].result]; }
+      });
+      list.appendChild(b);
+    });
+    card.append(el('h2', null, data.question), list);
+    step.appendChild(card);
+    return step;
+  }
+
+  function setProgress(pct, visible) {
+    progress.hidden = !visible;
+    // laisse le navigateur afficher la barre avant d'animer sa largeur
+    requestAnimationFrame(function () { fill.style.width = pct + '%'; });
+  }
+
+  function show(key) {
+    var next = key === 'intro' ? buildIntro() : buildQuestion(key);
+    var enter = function () {
+      next.classList.add('enter');
+      stage.appendChild(next);
+      current = next;
+      next.getBoundingClientRect();
+      next.classList.remove('enter');
+    };
+    if (!current) { enter(); return; }
+    if (reduced) { stage.removeChild(current); enter(); return; }
+    var old = current;
+    old.classList.add('leave');
+    setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); enter(); }, 400);
+  }
+
+  show('intro');
+})();
+</script>
+</body>
+</html>
